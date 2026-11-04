@@ -1,0 +1,63 @@
+Comprendre les dossiers à créer
+Dans VS Code, ouvre :
+
+frontend → src → app
+
+Nous allons créer quatre dossiers principaux :
+Dossier	Fonction
+core	Services essentiels, sécurité et gestion des données.
+shared	Composants réutilisables dans plusieurs pages.
+features	Fonctionnalités principales de la plateforme ESG.
+layout	Éléments de structure de l'interface.
+
+
+2. Créer les sous-dossiers
+Voici exactement l'organisation à obtenir :
+src/
+└── app/
+    │
+    ├── core/
+    │   ├── services/
+    │   ├── guards/
+    │   ├── interceptors/
+    │   └── models/
+    │
+    ├── shared/
+    │   ├── components/
+    │   └── pipes/
+    │
+    ├── features/
+    │   ├── auth/
+    │   ├── dashboard/
+    │   ├── company/
+    │   ├── evaluations/
+    │   ├── indicators/
+    │   ├── reports/
+    │   └── history/
+    │
+    └── layout/
+        ├── header/
+        ├── sidebar/
+        └── footer/
+
+Explication de chaque fonctionnalité
+Core
+- services : communication avec le backend Spring Boot.
+- guards : protection des pages selon l'authentification.
+- interceptors : gestion des requêtes HTTP, notamment les jetons d'authentification.
+- models : interfaces TypeScript représentant les données.
+Shared
+- components : boutons, cartes, tableaux et autres composants réutilisables.
+- pipes : transformations et formatage des données.
+Features
+- auth : inscription et connexion.
+- dashboard : tableau de bord principal.
+- company : informations de l'entreprise.
+- evaluations : création et gestion des évaluations ESG.
+- indicators : indicateurs environnementaux, sociaux et de gouvernance.
+- reports : génération des rapports.
+- history : historique et comparaison des évaluations.
+Layout
+- header : barre supérieure.
+- sidebar : menu latéral.
+- footer : pied de page.

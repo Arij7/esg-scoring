@@ -1,0 +1,30 @@
+# Angular / Node.js
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Spring Boot / Java
+target/
+*.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build files
+build/
