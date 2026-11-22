@@ -1,0 +1,13 @@
+package com.esg.platform.repository;
+
+import com.esg.platform.model.Evaluation;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface EvaluationRepository extends JpaRepository<Evaluation, Long> {
+    List<Evaluation> findByCompany_IdOrderByPeriodDesc(Long companyId);
+    Optional<Evaluation> findByCompany_IdAndPeriod(Long companyId, Integer period);
+    boolean existsByCompany_IdAndPeriod(Long companyId, Integer period);
+}
