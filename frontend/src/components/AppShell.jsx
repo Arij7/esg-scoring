@@ -34,10 +34,29 @@ export default function AppShell() {
             <NavLink to="/app" end className="pill">
               {t('app.nav.overview')}
             </NavLink>
+            {isAdmin && (
+              <>
+                <NavLink to="/app/admin/companies" className="pill">
+                  {t('app.nav.companies')}
+                </NavLink>
+                <NavLink to="/app/admin/users" className="pill">
+                  {t('app.nav.users')}
+                </NavLink>
+                <NavLink to="/app/admin/indicators" className="pill">
+                  {t('app.nav.indicators')}
+                </NavLink>
+                <NavLink to="/app/admin/methodology" className="pill">
+                  {t('app.nav.methodology')}
+                </NavLink>
+              </>
+            )}
             {!isAdmin && (
               <>
                 <NavLink to="/app/evaluations" className="pill">
                   {t('app.nav.evaluations')}
+                </NavLink>
+                <NavLink to="/app/compare" className="pill">
+                  {t('app.nav.compare')}
                 </NavLink>
                 <NavLink to="/app/profile" className="pill">
                   {t('app.nav.profile')}

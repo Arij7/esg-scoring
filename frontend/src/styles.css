@@ -447,3 +447,86 @@ legend { padding: 0 8px; color: var(--muted); font-size: 0.8rem; font-weight: 60
   .pills-anchor { display: none; }
   .auth-card { padding: 22px; }
 }
+
+/* ---------- Comparaison, administration, mot de passe oublié ---------- */
+.forgot-row { text-align: right; margin: -4px 0 14px; font-size: 0.88rem; }
+.forgot-row a { color: var(--muted); }
+
+.search {
+  font: inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); min-width: 240px;
+}
+.badge-off { background: rgba(224, 72, 62, 0.14); color: var(--low); }
+.row-off td { opacity: 0.55; }
+.check-row { flex-direction: row; align-items: center; gap: 10px; margin: 6px 0 0; }
+.check-row input { width: 18px; height: 18px; }
+code { background: var(--card-soft); padding: 2px 8px; border-radius: 8px; font-size: 0.82rem; }
+
+.admin-grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.mini-row-3 { grid-template-columns: repeat(3, 1fr); }
+.weights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.weights-grid label { margin-bottom: 8px; }
+
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; }
+.kv > div:last-child { font-weight: 600; word-break: break-word; }
+.company-head { display: flex; align-items: center; gap: 16px; }
+
+.cmp-row { display: grid; grid-template-columns: 150px 1fr 110px; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); }
+.cmp-row:first-of-type { border-top: none; }
+.cmp-bars { display: grid; gap: 8px; }
+.cmp-line { display: grid; grid-template-columns: 42px 1fr 44px; gap: 10px; align-items: center; }
+.cmp-period { font-size: 0.8rem; color: var(--muted); }
+.cmp-val { font-size: 0.85rem; font-weight: 600; text-align: right; }
+
+@media (max-width: 640px) {
+  .cmp-row { grid-template-columns: 1fr; gap: 8px; }
+  .weights-grid { grid-template-columns: 1fr; }
+  .search { min-width: 0; width: 100%; }
+}
+
+/* ---------- Audit interne : points à améliorer et rapport ---------- */
+.audit-notice {
+  background: var(--card-soft); border-radius: 14px; padding: 12px 16px;
+  font-size: 0.86rem; color: var(--muted); margin: 0 0 16px;
+}
+.improve-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.improve-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--card-soft); border-radius: 14px;
+}
+.improve-gain { font-weight: 700; color: var(--text); white-space: nowrap; }
+
+.report-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.report {
+  background: #fff; color: #111; border-radius: var(--radius); padding: 36px;
+  box-shadow: var(--shadow); max-width: 860px; margin: 12px auto;
+}
+.report h1 { font-size: 1.5rem; margin: 0 0 4px; }
+.report h2 { font-size: 1.1rem; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e5e7e0; }
+.report .muted { color: #666; }
+.report-head { display: flex; align-items: center; gap: 18px; }
+.report-company { font-size: 1.15rem; font-weight: 600; }
+.report-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+.report-meta div { display: grid; gap: 2px; font-size: 0.88rem; }
+.report-notice { border: 1px solid #c9ccc2; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; background: #f6f7f2; }
+.report-scores { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 14px; align-items: center; }
+.report-global { text-align: center; }
+.report-big { font-size: 3rem; font-weight: 700; line-height: 1; }
+.report-pillar strong { font-size: 1.5rem; display: block; margin: 2px 0 6px; }
+.report-table { width: 100%; font-size: 0.86rem; }
+.report-table th, .report-table td { color: #111; }
+
+@media (max-width: 640px) {
+  .report { padding: 20px; }
+  .report-meta, .report-scores { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  .topbar, .no-print, .toast { display: none !important; }
+  body, .page { background: #fff !important; }
+  .page { padding: 0; }
+  .shell { max-width: none; padding: 0; }
+  .report { box-shadow: none; padding: 0; max-width: none; margin: 0; }
+  .report h2, .report-table tr { break-inside: avoid; }
+  @page { size: A4; margin: 16mm; }
+}

@@ -52,6 +52,9 @@ export function errorMessage(err, t) {
         })
         .join(', ');
     }
+    if (data.code === 'PILLAR_NEEDS_INDICATOR') {
+      details = t(`pillar.${details}`);
+    }
     const text = t(key, { details });
     if (text !== key) return text;
     if (data.error) return data.error;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, errorMessage } from '../api.js';
+import Improvements from '../components/Improvements.jsx';
 import ScoreView from '../components/ScoreView.jsx';
 import { indicatorLabel, indicatorUnit, useI18n } from '../i18n/index.jsx';
 
@@ -118,7 +119,12 @@ export default function EvaluationPage() {
 
       {!isDraft && detail.score && (
         <>
+          <div className="actions no-print">
+            <Link to={`/app/evaluations/${id}/report`} className="btn btn-primary">{t('report.open')}</Link>
+          </div>
+          <div className="audit-notice">{t('audit.notice')}</div>
           <ScoreView score={detail.score} />
+          <Improvements values={detail.values} indicators={indicators} />
           <div className="card">
             <h3 className="card-heading">{t('eval.details')}</h3>
             <div className="table-wrap">

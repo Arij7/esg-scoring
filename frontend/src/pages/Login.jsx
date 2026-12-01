@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, errorCode, errorMessage } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import AuthShell from '../components/AuthShell.jsx';
@@ -9,6 +9,7 @@ export default function Login() {
   const { login } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -39,6 +40,7 @@ export default function Login() {
       <form onSubmit={handleSubmit}>
         <h1 className="auth-title">{t('login.title')}</h1>
         <p className="muted auth-sub">{t('login.subtitle')}</p>
+        {location.state?.reset && <div className="alert alert-ok">{t('reset.done')}</div>}
         {error && <div className="alert alert-error">{error}</div>}
         <label>
           {t('auth.email')}
@@ -48,6 +50,9 @@ export default function Login() {
           {t('auth.password')}
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
+        <div className="forgot-row">
+          <Link to="/forgot">{t('login.forgot')}</Link>
+        </div>
         <button className="btn btn-primary btn-block" disabled={loading}>
           {loading ? t('login.loading') : t('login.submit')}
         </button>
